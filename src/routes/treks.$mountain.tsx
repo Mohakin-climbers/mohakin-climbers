@@ -1,23 +1,47 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { mountains, treks } from "@/lib/catalog";
 import { Layout, PageHero, TrekCard, meta } from "@/components/site";
+import { useCms } from "@/context/useCms";
 
 export const Route = createFileRoute("/treks/$mountain")({
   loader: ({ params }) => {
     const m = mountains[params.mountain as keyof typeof mountains];
-    if (!m) throw notFound();
-    return { key: params.mountain, name: m.name, country: m.country, hero: m.hero, summit: m.summit, intro: m.intro };
+    return { key: params.mountain, site: m };
   },
   head: ({ loaderData }) =>
     loaderData
-      ? meta(`${loaderData.name} Trekking Routes — Mohakin Climbers`, loaderData.intro && loaderData.intro.length <= 160 ? `Every guided ${loaderData.name} adventure with Mohakin Climbers — ${loaderData.intro}` : `Every guided route up ${loaderData.name} with Mohakin Climbers — durations, gates and summit ${loaderData.summit}.`, `/treks/${loaderData.key}`)
+      ? meta(
+          `${loaderData.site?.name ?? "Trekking Destination"} Trekking Routes — Mohakin Climbers`,
+          loaderData.site?.intro && loaderData.site.intro.length <= 160
+            ? `Every guided ${loaderData.site.name} adventure with Mohakin Climbers — ${loaderData.site.intro}`
+            : `Explore guided treks across East Africa with Mohakin Climbers.`,
+          `/treks/${loaderData.key}`,
+        )
       : { meta: [{ title: "Mountain not found" }, { name: "robots", content: "noindex" }] },
   component: Mountain,
 });
 
 function Mountain() {
-  const m = Route.useLoaderData();
-  const list = treks.filter((t) => t.mountain === m.key);
+  const { key, site: defaultSite } = Route.useLoaderData();
+  const { content } = useCms();
+  const m = content?.sites[key] ?? defaultSite;
+  const cmsRoutes = Array.isArray((m as unknown as { routes?: typeof treks })?.routes)
+    ? ((m as unknown as { routes: typeof treks }).routes).map((r) => ({ ...r, mountain: key as keyof typeof mountains }))
+    : [];
+  const list = [...cmsRoutes, ...treks.filter((t) => t.mountain === key)];
+  if (!m && !content) {
+    return <main className="flex min-h-screen items-center justify-center">Loading destination…</main>;
+  }
+  if (!m) {
+    return (
+      <Layout>
+        <section className="mx-auto max-w-3xl px-6 py-32 text-center">
+          <h1 className="text-4xl">Destination not found</h1>
+          <Link to="/treks" className="mt-6 inline-block text-accent">Explore all destinations</Link>
+        </section>
+      </Layout>
+    );
+  }
   return (
     <Layout>
       <PageHero image={m.hero} eyebrow={`${m.country} · Mountain Expedition`} title={m.name}>

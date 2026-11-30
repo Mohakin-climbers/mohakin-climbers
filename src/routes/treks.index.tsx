@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { img } from "@/lib/images";
 import { mountains, treks } from "@/lib/catalog";
 import { Layout, PageHero, TrekCard, meta } from "@/components/site";
+import { useCms } from "@/context/useCms";
 
 export const Route = createFileRoute("/treks/")({
   head: () => meta("Mount Kenya, Kilimanjaro & Aberdare Treks — Mohakin Climbers", "Guided Mount Kenya traverses, Kilimanjaro expeditions and Aberdare hikes including Mount Satima and Elephant Hill, starting in Nanyuki.", "/treks"),
@@ -9,6 +10,17 @@ export const Route = createFileRoute("/treks/")({
 });
 
 function Treks() {
+  const { content } = useCms();
+  const allDestinations = content?.sites ?? mountains;
+  const destinationKeys = (Object.keys(allDestinations) as (keyof typeof mountains)[])
+    .filter((k) => !allDestinations[k]?.interest?.toLowerCase().includes("safari"))
+    .sort((a, b) => {
+      const aIsDefault = a in mountains;
+      const bIsDefault = b in mountains;
+      if (aIsDefault === bIsDefault) return 0;
+      return aIsDefault ? 1 : -1;
+    });
+
   return (
     <Layout>
       <PageHero image={img.chogoria} eyebrow="Mountains · Wild Places · East Africa" title="Choose your mountain.">
@@ -16,8 +28,8 @@ function Treks() {
       </PageHero>
       <section className="mx-auto max-w-6xl px-6 py-24">
         <div className="grid gap-8 md:grid-cols-3">
-          {(Object.keys(mountains) as (keyof typeof mountains)[]).map((k) => {
-            const m = mountains[k];
+          {destinationKeys.map((k) => {
+            const m = allDestinations[k];
             return (
               <Link key={k} to="/treks/$mountain" params={{ mountain: k }} className="group relative block overflow-hidden rounded-sm">
                 <img src={m.image} alt={m.name} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />

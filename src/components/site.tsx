@@ -1,9 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Camera, Clock, Compass, Home, Leaf, ListChecks, Mail, MapPin, Menu, Mountain, PawPrint, SlidersHorizontal, Star, Trees, X } from "lucide-react";
+import {
+  Camera,
+  Clock,
+  Compass,
+  Home,
+  Leaf,
+  ListChecks,
+  Mail,
+  MapPin,
+  Menu,
+  Mountain,
+  PawPrint,
+  SlidersHorizontal,
+  Star,
+  Trees,
+  X,
+} from "lucide-react";
 import { mountains, type Safari, type Trek } from "@/lib/catalog";
-import { canonicalUrl } from "@/lib/seo";
+import { canonicalUrl, socialImageUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { useCms } from "@/context/useCms";
 import logo from "@/assets/mohakin-photos/mohakin-original-logo.png";
 import logoDark from "@/assets/mohakin-photos/mohakin-dark-logo.png";
 
@@ -30,17 +47,31 @@ export function Header() {
   }, []);
 
   return (
-    <header className={cn(
-      "fixed inset-x-0 top-0 z-40 transition-all duration-300",
-      scrolled ? "border-b border-cloud-line/60 bg-cloud/85 shadow-sm backdrop-blur-md" : "border-b border-transparent",
-    )}>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+        scrolled
+          ? "border-b border-cloud-line/60 bg-cloud/85 shadow-sm backdrop-blur-md"
+          : "border-b border-transparent",
+      )}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 text-primary sm:px-6">
         <Link to="/" aria-label="Mohakin Climbers home" className="shrink-0">
-          <img src={logoDark} alt="Mohakin Climbers" className="h-11 w-auto max-w-[170px] object-contain sm:max-w-[210px]" />
+          <img
+            src={logoDark}
+            alt="Mohakin Climbers"
+            className="h-11 w-auto max-w-[170px] object-contain sm:max-w-[210px]"
+          />
         </Link>
         <nav className="hidden items-center gap-1 rounded-full border border-cloud-line/60 bg-cloud/80 px-2 py-1 text-xs font-semibold shadow-sm backdrop-blur-md lg:flex">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }} className="flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 opacity-75 transition hover:bg-primary/10 hover:opacity-100" activeProps={{ className: "text-accent opacity-100" }}>
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
+              className="flex flex-col items-center gap-0.5 rounded-full px-3 py-1.5 opacity-75 transition hover:bg-primary/10 hover:opacity-100"
+              activeProps={{ className: "text-accent opacity-100" }}
+            >
               <n.icon className="h-4 w-4" />
               {n.label}
             </Link>
@@ -122,38 +153,73 @@ export function Header() {
 export function IconMenu() {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      {nav.filter((n) => n.to !== "/").map((n) => (
-        <Link key={n.to} to={n.to} className="group flex flex-col items-center gap-3 rounded-lg border border-border bg-card p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-accent hover:shadow-xl">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary transition group-hover:bg-accent group-hover:text-accent-foreground"><n.icon className="h-7 w-7" /></span>
-          <span className="font-display text-lg">{n.label}</span>
-          <span className="text-xs text-muted-foreground">{n.blurb}</span>
-        </Link>
-      ))}
+      {nav
+        .filter((n) => n.to !== "/")
+        .map((n) => (
+          <Link
+            key={n.to}
+            to={n.to}
+            className="group flex flex-col items-center gap-3 rounded-lg border border-border bg-card p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-accent hover:shadow-xl"
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-primary transition group-hover:bg-accent group-hover:text-accent-foreground">
+              <n.icon className="h-7 w-7" />
+            </span>
+            <span className="font-display text-lg">{n.label}</span>
+            <span className="text-xs text-muted-foreground">{n.blurb}</span>
+          </Link>
+        ))}
     </div>
   );
 }
 
-function tripInterest(kind: "trek" | "safari", mountain?: Trek["mountain"]) {
-  if (kind === "safari") return "Safari";
-  return mountain ? mountains[mountain].interest : "Custom expedition";
-}
-
-const btnPrimary = "flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-accent-foreground transition hover:opacity-90";
-const btnOutline = "flex flex-1 items-center justify-center gap-2 rounded-full border border-primary px-4 py-2.5 text-sm font-bold text-primary transition hover:bg-primary hover:text-primary-foreground";
+const btnPrimary =
+  "flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-accent-foreground transition hover:opacity-90";
+const btnOutline =
+  "flex flex-1 items-center justify-center gap-2 rounded-full border border-primary px-4 py-2.5 text-sm font-bold text-primary transition hover:bg-primary hover:text-primary-foreground";
 
 export function TrekCard({ trek }: { trek: Trek }) {
+  const { content } = useCms();
+  const mountain = content?.sites[trek.mountain] ?? mountains[trek.mountain];
   return (
     <div className="group flex flex-col rounded-lg border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-accent hover:shadow-xl">
-      <p className="eyebrow">{mountains[trek.mountain].name}</p>
-      <Link to="/treks/trek/$slug" params={{ slug: trek.slug }} className="mt-3 text-2xl font-display hover:text-accent">{trek.name}</Link>
+      <p className="eyebrow">{mountain.name}</p>
+      <Link
+        to="/treks/trek/$slug"
+        params={{ slug: trek.slug }}
+        className="mt-3 text-2xl font-display hover:text-accent"
+      >
+        {trek.name}
+      </Link>
       <p className="mt-2 text-sm text-muted-foreground">{trek.route}</p>
       <div className="mt-auto flex flex-wrap gap-4 pt-6 text-xs font-semibold">
-        <span className="flex items-center gap-1"><Clock className="h-4 w-4 text-accent" />{trek.duration}</span>
-        <span className="flex items-center gap-1"><MapPin className="h-4 w-4 text-accent" />{trek.start}</span>
+        <span className="flex items-center gap-1">
+          <Clock className="h-4 w-4 text-accent" />
+          {trek.duration}
+        </span>
+        <span className="flex items-center gap-1">
+          <MapPin className="h-4 w-4 text-accent" />
+          {trek.start}
+        </span>
       </div>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link to="/treks/trek/$slug" params={{ slug: trek.slug }} hash="itinerary" className={btnPrimary}><ListChecks className="h-4 w-4" />Itinerary</Link>
-        <Link to="/contact" search={{ interest: tripInterest("trek", trek.mountain), trip: trek.name, customize: true }} hash="inquiry" className={btnOutline}><SlidersHorizontal className="h-4 w-4" />Customize</Link>
+        <Link
+          to="/treks/trek/$slug"
+          params={{ slug: trek.slug }}
+          hash="itinerary"
+          className={btnPrimary}
+        >
+          <ListChecks className="h-4 w-4" />
+          Itinerary
+        </Link>
+        <Link
+          to="/contact"
+          search={{ interest: mountain.interest, trip: trek.name, customize: true }}
+          hash="inquiry"
+          className={btnOutline}
+        >
+          <SlidersHorizontal className="h-4 w-4" />
+          Customize
+        </Link>
       </div>
     </div>
   );
@@ -162,18 +228,57 @@ export function TrekCard({ trek }: { trek: Trek }) {
 export function SafariCard({ safari }: { safari: Safari }) {
   return (
     <div className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition hover:-translate-y-1 hover:shadow-xl">
-      <Link to="/safaris/safari/$slug" params={{ slug: safari.slug }} className="block overflow-hidden"><img src={safari.image} alt={safari.name} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></Link>
+      <Link
+        to="/safaris/safari/$slug"
+        params={{ slug: safari.slug }}
+        className="block overflow-hidden"
+      >
+        <img
+          src={safari.image}
+          alt={safari.name}
+          loading="lazy"
+          className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </Link>
       <div className="flex flex-1 flex-col p-5">
         <p className="eyebrow">{safari.country === "kenya" ? "Kenya" : "Tanzania"}</p>
-        <Link to="/safaris/safari/$slug" params={{ slug: safari.slug }} className="mt-2 font-display text-xl hover:text-accent">{safari.name}</Link>
+        <Link
+          to="/safaris/safari/$slug"
+          params={{ slug: safari.slug }}
+          className="mt-2 font-display text-xl hover:text-accent"
+        >
+          {safari.name}
+        </Link>
         <p className="mt-1 text-sm text-muted-foreground">{safari.tagline}</p>
         <div className="mt-4 flex gap-4 text-xs font-semibold">
-          <span className="flex items-center gap-1"><Clock className="h-4 w-4 text-accent" />{safari.days} days</span>
-          <span className="flex items-center gap-1"><Trees className="h-4 w-4 text-accent" />{safari.parks} {safari.parks === 1 ? "park" : "parks"}</span>
+          <span className="flex items-center gap-1">
+            <Clock className="h-4 w-4 text-accent" />
+            {safari.days} days
+          </span>
+          <span className="flex items-center gap-1">
+            <Trees className="h-4 w-4 text-accent" />
+            {safari.parks} {safari.parks === 1 ? "park" : "parks"}
+          </span>
         </div>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
-          <Link to="/safaris/safari/$slug" params={{ slug: safari.slug }} hash="itinerary" className={btnPrimary}><ListChecks className="h-4 w-4" />Itinerary</Link>
-          <Link to="/contact" search={{ interest: tripInterest("safari"), trip: safari.name, customize: true }} hash="inquiry" className={btnOutline}><SlidersHorizontal className="h-4 w-4" />Customize</Link>
+          <Link
+            to="/safaris/safari/$slug"
+            params={{ slug: safari.slug }}
+            hash="itinerary"
+            className={btnPrimary}
+          >
+            <ListChecks className="h-4 w-4" />
+            Itinerary
+          </Link>
+          <Link
+            to="/contact"
+            search={{ interest: "Safari", trip: safari.name, customize: true }}
+            hash="inquiry"
+            className={btnOutline}
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            Customize
+          </Link>
         </div>
       </div>
     </div>
@@ -217,26 +322,61 @@ export function Footer() {
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-3">
         <div>
-          <Link to="/" aria-label="Mohakin Climbers home"><img src={logo} alt="Mohakin Climbers" className="h-16 w-auto max-w-full object-contain" loading="lazy" /></Link>
-          <p className="mt-3 text-sm opacity-75">Guided eco-adventures on Mount Kenya, Kilimanjaro and Kenya's wild places — for over 30 years.</p>
+          <Link to="/" aria-label="Mohakin Climbers home">
+            <img
+              src={logo}
+              alt="Mohakin Climbers"
+              className="h-16 w-auto max-w-full object-contain"
+              loading="lazy"
+            />
+          </Link>
+          <p className="mt-3 text-sm opacity-75">
+            Guided eco-adventures on Mount Kenya, Kilimanjaro and Kenya's wild places — for over 30
+            years.
+          </p>
         </div>
         <div className="text-sm opacity-85">
           <p className="eyebrow mb-3">Visit</p>
           <p>Comfort Street, off Laikipia Road</p>
           <p>Nanyuki, Kenya</p>
-          <p className="mt-3"><a href="tel:+254708120806">+254 708 120 806</a></p>
-          <p><a href="tel:+254733340849">+254 733 340 849</a></p>
-          <p><a href="mailto:mohakinclimbers@gmail.com">mohakinclimbers@gmail.com</a></p>
+          <p className="mt-3">
+            <a href="tel:+254708120806">+254 708 120 806</a>
+          </p>
+          <p>
+            <a href="tel:+254733340849">+254 733 340 849</a>
+          </p>
+          <p>
+            <a href="mailto:mohakinclimbers@gmail.com">mohakinclimbers@gmail.com</a>
+          </p>
           <p className="eyebrow mb-3 mt-6">Follow us</p>
           <div className="flex flex-col gap-2">
-            <a href="https://www.instagram.com/mohakin_climbers/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent"><InstagramGlyph className="h-4 w-4 shrink-0" />@mohakin_climbers</a>
-            <a href="https://www.facebook.com/MohakinClimbers" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-accent"><FacebookGlyph className="h-4 w-4 shrink-0" />Mohakin Climbers</a>
+            <a
+              href="https://www.instagram.com/mohakin_climbers/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-accent"
+            >
+              <InstagramGlyph className="h-4 w-4 shrink-0" />
+              @mohakin_climbers
+            </a>
+            <a
+              href="https://www.facebook.com/MohakinClimbers"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-accent"
+            >
+              <FacebookGlyph className="h-4 w-4 shrink-0" />
+              Mohakin Climbers
+            </a>
           </div>
         </div>
         <div className="flex flex-col gap-2 text-sm opacity-85">
           <p className="eyebrow mb-1">Explore</p>
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="flex items-center gap-2"><n.icon className="h-4 w-4" />{n.label}</Link>
+            <Link key={n.to} to={n.to} className="flex items-center gap-2">
+              <n.icon className="h-4 w-4" />
+              {n.label}
+            </Link>
           ))}
         </div>
       </div>
@@ -244,10 +384,30 @@ export function Footer() {
   );
 }
 
-export function PageHero({ image, eyebrow, title, children }: { image: string; eyebrow: string; title: string; children?: ReactNode }) {
+export function PageHero({
+  image,
+  eyebrow,
+  title,
+  children,
+}: {
+  image: string;
+  eyebrow: string;
+  title: string;
+  children?: ReactNode;
+}) {
   return (
     <section className="relative flex min-h-[75vh] items-end overflow-hidden">
-      <img src={image} alt="" width={1920} height={1080} className="hero-zoom absolute inset-0 h-full w-full object-cover" />
+      {image ? (
+        <img
+          src={image}
+          alt=""
+          width={1920}
+          height={1080}
+          className="hero-zoom absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
+        <div aria-hidden="true" className="absolute inset-0 bg-primary" />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-overlay via-overlay/40 to-overlay/30" />
       <div className="relative mx-auto w-full max-w-6xl px-6 pb-16 pt-32 text-primary-foreground">
         <p className="eyebrow fade-up">{eyebrow}</p>
@@ -288,11 +448,25 @@ export function meta(title: string, description: string, pathname: string) {
     meta: [
       { title },
       { name: "description", content: description },
+      {
+        name: "keywords",
+        content:
+          "mountain climber Mt Kenya, Mount Kenya climbing, mountain climbers Kenya, East Africa mountain trekking, Nanyuki mountain guides, Kilimanjaro treks, Kenya wildlife safaris, Mohakin Climbers",
+      },
+      { name: "robots", content: "index, follow" },
+      { name: "geo.region", content: "KE" },
+      { name: "geo.placename", content: "Nanyuki, Mount Kenya, Kenya" },
+      { property: "og:site_name", content: "Mohakin Climbers" },
+      { property: "og:locale", content: "en_KE" },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonical },
+      { property: "og:image", content: socialImageUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: socialImageUrl },
     ],
     links: [{ rel: "canonical", href: canonical }],
   };

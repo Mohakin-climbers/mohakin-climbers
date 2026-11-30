@@ -3,24 +3,49 @@ import { Check, Clock, Flag, Gauge, ListChecks, MapPin, Mountain, SlidersHorizon
 import { mountains, trekIncluded, treks, tripItineraries } from "@/lib/catalog";
 import { Layout, PageHero, meta } from "@/components/site";
 import { TripItineraryDetails } from "@/components/trip-itinerary";
+import { useCms } from "@/context/useCms";
 
 export const Route = createFileRoute("/treks/trek/$slug")({
   loader: ({ params }) => {
     const trek = treks.find((t) => t.slug === params.slug);
-    if (!trek) throw notFound();
-    return trek;
+    return { slug: params.slug, staticTrek: trek ?? null };
   },
   head: ({ loaderData }) =>
-    loaderData
-      ? meta(`${loaderData.name} (${loaderData.duration}) — Mohakin Climbers`, `${loaderData.route}. ${loaderData.duration}, guided by Mohakin Climbers.`, `/treks/trek/${loaderData.slug}`)
-      : { meta: [{ title: "Trek not found" }, { name: "robots", content: "noindex" }] },
+    loaderData?.staticTrek
+      ? meta(`${loaderData.staticTrek.name} (${loaderData.staticTrek.duration}) — Mohakin Climbers`, `${loaderData.staticTrek.route}. ${loaderData.staticTrek.duration}, guided by Mohakin Climbers.`, `/treks/trek/${loaderData.staticTrek.slug}`)
+      : meta("Trek Route — Mohakin Climbers", "Guided mountain trek with Mohakin Climbers.", `/treks/trek/${loaderData?.slug ?? ""}`),
   component: TrekPage,
 });
 
 function TrekPage() {
-  const t = Route.useLoaderData();
-  const m = mountains[t.mountain];
-  const itinerary = tripItineraries[t.slug];
+  const { slug, staticTrek } = Route.useLoaderData();
+  const { content } = useCms();
+  let t = staticTrek;
+  if (!t && content?.sites) {
+    for (const [mKey, site] of Object.entries(content.sites)) {
+      const routes = (site as unknown as { routes?: typeof treks }).routes;
+      const found = Array.isArray(routes) ? routes.find((r) => r.slug === slug) : undefined;
+      if (found) {
+        t = { ...found, mountain: mKey as keyof typeof mountains };
+        break;
+      }
+    }
+  }
+  if (!t && !content) {
+    return <main className="flex min-h-screen items-center justify-center">Loading trek…</main>;
+  }
+  if (!t) {
+    return (
+      <Layout>
+        <section className="mx-auto max-w-3xl px-6 py-32 text-center">
+          <h1 className="text-4xl">Trek not found</h1>
+          <Link to="/treks" className="mt-6 inline-block text-accent">Explore all treks</Link>
+        </section>
+      </Layout>
+    );
+  }
+  const m = content?.sites[t.mountain] ?? mountains[t.mountain];
+  const itinerary = content?.itineraries[t.slug] ?? tripItineraries[t.slug];
   const facts = [
     { icon: Clock, label: "Duration", value: t.duration },
     { icon: MapPin, label: "Start", value: t.start },

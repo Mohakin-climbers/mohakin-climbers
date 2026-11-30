@@ -9,7 +9,39 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ListChecks, SlidersHorizontal } from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Mohakin Climbers — Mount Kenya & Kilimanjaro Treks from Nanyuki", "Explore Mount Kenya and Kilimanjaro with East Africa's most experienced guides. Treks, safaris and conservation journeys for over 30 years.", "/"),
+  head: () => {
+    const base = meta(
+      "Mohakin Climbers — Mountain Climbers in Mt. Kenya, Kenya & East Africa",
+      "Guided mountain climbing in Mt. Kenya, Kilimanjaro, and East Africa from Nanyuki, Kenya. Over 30 years of Mount Kenya treks, wildlife safaris, and conservation expeditions.",
+      "/",
+    );
+    return {
+      ...base,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "TravelAgency",
+            name: "Mohakin Climbers",
+            description:
+              "Guided mountain climbing in Mt. Kenya, Kilimanjaro, and East Africa, plus wildlife safaris in Kenya and Tanzania.",
+            url: "https://mohakin-climbers.vercel.app",
+            telephone: "+254708120806",
+            email: "mohakinclimbers@gmail.com",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Comfort Street, off Laikipia Road",
+              addressLocality: "Nanyuki",
+              addressRegion: "Laikipia",
+              addressCountry: "KE",
+            },
+            areaServed: ["Mt. Kenya", "Kenya", "Tanzania", "East Africa"],
+          }),
+        },
+      ],
+    };
+  },
   component: Index,
 });
 

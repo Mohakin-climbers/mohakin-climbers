@@ -3,24 +3,50 @@ import { Check, Clock, ListChecks, SlidersHorizontal, Trees, X } from "lucide-re
 import { countries, safariExcluded, safariIncluded, safaris, tripItineraries } from "@/lib/catalog";
 import { Layout, PageHero, meta } from "@/components/site";
 import { TripItineraryDetails } from "@/components/trip-itinerary";
+import { useCms } from "@/context/useCms";
 
 export const Route = createFileRoute("/safaris/safari/$slug")({
   loader: ({ params }) => {
     const s = safaris.find((x) => x.slug === params.slug);
-    if (!s) throw notFound();
-    return s;
+    return { slug: params.slug, staticSafari: s ?? null };
   },
   head: ({ loaderData }) =>
-    loaderData
-      ? meta(`${loaderData.name} (${loaderData.days} days) — Mohakin Safaris`, `${loaderData.tagline}: a ${loaderData.days}-day safari across ${loaderData.parks} ${loaderData.parks === 1 ? "park" : "parks"} with Mohakin.`, `/safaris/safari/${loaderData.slug}`)
-      : { meta: [{ title: "Safari not found" }, { name: "robots", content: "noindex" }] },
+    loaderData?.staticSafari
+      ? meta(`${loaderData.staticSafari.name} (${loaderData.staticSafari.days} days) — Mohakin Safaris`, `${loaderData.staticSafari.tagline}: a ${loaderData.staticSafari.days}-day safari across ${loaderData.staticSafari.parks} ${loaderData.staticSafari.parks === 1 ? "park" : "parks"} with Mohakin.`, `/safaris/safari/${loaderData.staticSafari.slug}`)
+      : meta("Safari — Mohakin Climbers", "Guided wildlife safari in East Africa with Mohakin Climbers.", `/safaris/safari/${loaderData?.slug ?? ""}`),
   component: SafariPage,
 });
 
 function SafariPage() {
-  const s = Route.useLoaderData();
+  const { slug, staticSafari } = Route.useLoaderData();
+  const { content } = useCms();
+  const cmsSite = content?.sites?.[slug];
+  const s = staticSafari ?? (cmsSite ? {
+    slug,
+    name: cmsSite.name,
+    country: (cmsSite.country?.toLowerCase().includes("tanzania") ? "tanzania" : "kenya") as "kenya" | "tanzania",
+    tagline: cmsSite.summit || cmsSite.interest || "Guided Wildlife Safari",
+    days: content?.itineraries?.[slug]?.days?.length || 1,
+    parks: Number((cmsSite as unknown as { parks?: number }).parks) || 1,
+    image: cmsSite.hero || cmsSite.image,
+  } : null);
+
+  if (!s && !content) {
+    return <main className="flex min-h-screen items-center justify-center">Loading safari…</main>;
+  }
+  if (!s) {
+    return (
+      <Layout>
+        <section className="mx-auto max-w-3xl px-6 py-32 text-center">
+          <h1 className="text-4xl">Safari not found</h1>
+          <Link to="/safaris" className="mt-6 inline-block text-accent">Explore all safaris</Link>
+        </section>
+      </Layout>
+    );
+  }
+
   const c = countries[s.country];
-  const itinerary = tripItineraries[s.slug];
+  const itinerary = content?.itineraries[s.slug] ?? tripItineraries[s.slug];
   return (
     <Layout>
       <PageHero image={s.image} eyebrow={`${c.name} · Safari`} title={s.name}>

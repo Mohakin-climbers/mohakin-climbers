@@ -8,7 +8,11 @@ async function findHtmlFiles(directory) {
   const files = await Promise.all(
     entries.map((entry) => {
       const entryPath = path.join(directory, entry.name);
-      return entry.isDirectory() ? findHtmlFiles(entryPath) : entry.name.endsWith(".html") ? [entryPath] : [];
+      return entry.isDirectory()
+        ? findHtmlFiles(entryPath)
+        : entry.name.endsWith(".html")
+          ? [entryPath]
+          : [];
     }),
   );
   return files.flat();
@@ -30,6 +34,13 @@ function readCanonicalUrls(html, filePath) {
   return href;
 }
 
+function isNoIndex(html) {
+  const robotsMeta = (html.match(/<meta\b[^>]*>/gi) ?? []).find((meta) =>
+    /\bname=["']robots["']/i.test(meta),
+  );
+  return Boolean(robotsMeta && /\bcontent=["'][^"']*\bnoindex\b/i.test(robotsMeta));
+}
+
 function escapeXml(value) {
   return value
     .replaceAll("&", "&amp;")
@@ -45,13 +56,18 @@ if (htmlFiles.length === 0) {
 }
 
 const urls = new Set();
+let indexableHtmlCount = 0;
 for (const filePath of htmlFiles) {
   const html = await readFile(filePath, "utf8");
+  if (isNoIndex(html)) continue;
+  indexableHtmlCount += 1;
   urls.add(readCanonicalUrls(html, filePath));
 }
 
-if (urls.size !== htmlFiles.length) {
-  throw new Error(`Found ${urls.size} unique canonical URLs for ${htmlFiles.length} prerendered pages.`);
+if (urls.size !== indexableHtmlCount) {
+  throw new Error(
+    `Found ${urls.size} unique canonical URLs for ${indexableHtmlCount} indexable prerendered pages.`,
+  );
 }
 
 const entries = [...urls].sort().map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`);

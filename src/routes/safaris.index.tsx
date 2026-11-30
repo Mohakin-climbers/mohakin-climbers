@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { img } from "@/lib/images";
 import { countries, safaris } from "@/lib/catalog";
 import { Layout, PageHero, SafariCard, meta } from "@/components/site";
+import { useCms } from "@/context/useCms";
 
 export const Route = createFileRoute("/safaris/")({
   head: () => meta("Kenya & Tanzania Wildlife Safaris — Mohakin Climbers", "Masai Mara, Amboseli, Serengeti and Ngorongoro safaris shaped around East Africa's landscapes, wildlife and people.", "/safaris"),
@@ -9,6 +10,19 @@ export const Route = createFileRoute("/safaris/")({
 });
 
 function Safaris() {
+  const { content } = useCms();
+  const cmsSafaris = Object.entries(content?.sites ?? {})
+    .filter(([, site]) => site?.interest?.toLowerCase().includes("safari"))
+    .map(([key, site]) => ({
+      slug: key,
+      name: site.name,
+      country: (site.country?.toLowerCase().includes("tanzania") ? "tanzania" : "kenya") as "kenya" | "tanzania",
+      tagline: site.summit || site.interest || "Guided Wildlife Safari",
+      days: content?.itineraries?.[key]?.days?.length || 1,
+      parks: Number((site as unknown as { parks?: number }).parks) || 1,
+      image: site.image,
+    }));
+
   return (
     <Layout>
       <PageHero image={img.elephant} eyebrow="Mohakin Safaris" title="The wild, within reach.">
@@ -27,6 +41,7 @@ function Safaris() {
         </div>
         <h2 className="mt-24 text-4xl">All safaris</h2>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
+          {cmsSafaris.map((s) => <SafariCard key={s.slug} safari={s} />)}
           {safaris.map((s) => <SafariCard key={s.slug} safari={s} />)}
         </div>
       </section>

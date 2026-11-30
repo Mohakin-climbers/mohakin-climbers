@@ -9,6 +9,12 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 export default defineConfig({
   nitro: false,
   vite: {
+    server: {
+      proxy: {
+        "/api": { target: "http://localhost:5000", changeOrigin: true },
+        "/uploads": { target: "http://localhost:5000", changeOrigin: true },
+      },
+    },
     environments: {
       client: { build: { outDir: "dist" } },
       ssr: { build: { outDir: ".tanstack/server" } },

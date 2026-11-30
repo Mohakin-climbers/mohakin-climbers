@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { z } from "zod";
 import { img } from "@/lib/images";
+import { defaultContacts } from "@/lib/cms";
+import { useCms } from "@/context/useCms";
 import { Layout, PageHero, meta } from "@/components/site";
 
 const interests = ["Mount Kenya trek", "Kilimanjaro expedition", "Rwenzori trek", "Aberdare hike", "Forest adventure", "Safari", "Custom expedition", "Corporate adventure", "Foundation partnership", "Something else"];
@@ -18,6 +20,8 @@ const field = "w-full rounded-md border border-input bg-card px-4 py-3 text-sm o
 
 function Contact() {
   const { interest, trip, customize } = Route.useSearch();
+  const { content } = useCms();
+  const contacts = content?.contacts ?? defaultContacts;
   const defaultMessage = trip
     ? customize
       ? `I'd like to customize: ${trip}\nChanges I have in mind (number of days, dates, accommodation, extra parks or activities, budget):\n`
@@ -68,10 +72,10 @@ function Contact() {
       <section className="mx-auto grid max-w-6xl gap-16 px-6 py-24 md:grid-cols-[2fr_3fr]">
         <div className="space-y-6">
           <h2 className="text-3xl">We're listening.</h2>
-          <p className="flex gap-3"><Phone className="h-5 w-5 text-accent" /><span><a href="tel:+254708120806">+254 708 120 806</a><br /><a href="tel:+254733340849">+254 733 340 849</a></span></p>
-          <p className="flex gap-3"><Mail className="h-5 w-5 text-accent" /><a href="mailto:mohakinclimbers@gmail.com">mohakinclimbers@gmail.com</a></p>
-          <p className="flex gap-3"><MapPin className="h-5 w-5 text-accent" /><span>Comfort Street, off Laikipia Road<br />Nanyuki, Kenya</span></p>
-          <iframe title="Map" className="h-64 w-full rounded-md border border-border" loading="lazy" src="https://www.google.com/maps?q=Laikipia+Road+Nanyuki+Kenya&output=embed" />
+          <p className="flex gap-3"><Phone className="h-5 w-5 text-accent" /><span><a href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`}>{contacts.phone}</a>{contacts.secondaryPhone && <><br /><a href={`tel:${contacts.secondaryPhone.replace(/[^\d+]/g, "")}`}>{contacts.secondaryPhone}</a></>}</span></p>
+          <p className="flex gap-3"><Mail className="h-5 w-5 text-accent" /><a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+          <p className="flex gap-3"><MapPin className="h-5 w-5 text-accent" /><span className="whitespace-pre-line">{contacts.address}</span></p>
+          <iframe title="Map" className="h-64 w-full rounded-md border border-border" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(contacts.mapQuery)}&output=embed`} />
         </div>
         {state === "sent" ? (
           <div className="self-center">

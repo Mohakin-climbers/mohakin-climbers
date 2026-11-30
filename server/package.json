@@ -1,0 +1,26 @@
+{
+  "name": "mohakin-climbers-cms-api",
+  "version": "1.1.0",
+  "description": "Mohakin Climbers website CMS API — secured with helmet, rate-limiting, Cloudinary",
+  "main": "index.js",
+  "scripts": {
+    "start": "NODE_ENV=production node index.js",
+    "dev": "node --watch index.js",
+    "build": "node -e \"console.log('API build step not required; skipping.');\"",
+    "hash-password": "node -e \"const bcrypt=require('bcryptjs'); const p=process.argv[1]; console.log(bcrypt.hashSync(p,12));\" --"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.11.0",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.5.0",
+    "pg": "^8.23.1",
+    "uuid": "^11.1.1"
+  }
+}

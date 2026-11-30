@@ -16,6 +16,15 @@ dist-ssr
 .tanstack/**
 .nitro
 *.local
+server/data/uploads/
+server/.env
+server/data/*.json
+
+# Root .env files — never commit secrets
+.env
+.env.local
+.env.production
+.env.staging
 
 # Wrangler / Cloudflare
 .wrangler/
