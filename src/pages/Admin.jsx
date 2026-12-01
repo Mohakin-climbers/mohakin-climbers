@@ -589,7 +589,7 @@ function Admin() {
             </form>
 
             <p className="mt-4 text-center text-xs text-muted-foreground">
-              Admin access only · Session expires after 8 hours
+              Admin access only ·
             </p>
           </div>
         </main>
