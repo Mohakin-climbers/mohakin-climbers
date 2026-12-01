@@ -75,7 +75,7 @@ function Contact() {
           <p className="flex gap-3"><Phone className="h-5 w-5 text-accent" /><span><a href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`}>{contacts.phone}</a>{contacts.secondaryPhone && <><br /><a href={`tel:${contacts.secondaryPhone.replace(/[^\d+]/g, "")}`}>{contacts.secondaryPhone}</a></>}</span></p>
           <p className="flex gap-3"><Mail className="h-5 w-5 text-accent" /><a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
           <p className="flex gap-3"><MapPin className="h-5 w-5 text-accent" /><span className="whitespace-pre-line">{contacts.address}</span></p>
-          <iframe title="Map" className="h-64 w-full rounded-md border border-border" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(contacts.mapQuery)}&output=embed`} />
+          <iframe title="Map" className="h-64 w-full rounded-md border border-border" loading="lazy" src={"https://www.google.com/maps?q=0.016320,37.078815&output=embed"} />
         </div>
         {state === "sent" ? (
           <div className="self-center">
