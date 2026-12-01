@@ -43,8 +43,8 @@ function PrivacyPolicy() {
             Tel: +254 708 120 806
             <br />
             E-mail:{" "}
-            <a href="mailto:info@mohakintravel.com" className="text-accent underline">
-              info@mohakintravel.com
+            <a href="mailto:mohakinclimbers@gmail.com" className="text-accent underline">
+              mohakinclimbers@gmail.com
             </a>
             <br />
             Management / Data Protection Officer: <strong>Mohammed Muthiri Kinyua</strong>
