@@ -15,8 +15,10 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FoundationRouteImport } from './routes/foundation'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SafarisRouteImport } from './routes/safaris'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TreksRouteImport } from './routes/treks'
 import { Route as FoundationIndexRouteImport } from './routes/foundation.index'
 import { Route as FoundationSlugRouteImport } from './routes/foundation.$slug'
@@ -57,6 +59,11 @@ const GalleryRoute = GalleryRouteImport.update({
   path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
@@ -65,6 +72,11 @@ const ReviewsRoute = ReviewsRouteImport.update({
 const SafarisRoute = SafarisRouteImport.update({
   id: '/safaris',
   path: '/safaris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TreksRoute = TreksRouteImport.update({
@@ -120,8 +132,10 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/foundation': typeof FoundationRouteWithChildren
   '/gallery': typeof GalleryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/reviews': typeof ReviewsRoute
   '/safaris': typeof SafarisRouteWithChildren
+  '/terms': typeof TermsRoute
   '/treks': typeof TreksRouteWithChildren
   '/foundation/$slug': typeof FoundationSlugRoute
   '/safaris/$country': typeof SafarisCountryRoute
@@ -138,7 +152,9 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/reviews': typeof ReviewsRoute
+  '/terms': typeof TermsRoute
   '/foundation/$slug': typeof FoundationSlugRoute
   '/safaris/$country': typeof SafarisCountryRoute
   '/treks/$mountain': typeof TreksMountainRoute
@@ -156,8 +172,10 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/foundation': typeof FoundationRouteWithChildren
   '/gallery': typeof GalleryRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/reviews': typeof ReviewsRoute
   '/safaris': typeof SafarisRouteWithChildren
+  '/terms': typeof TermsRoute
   '/treks': typeof TreksRouteWithChildren
   '/foundation/$slug': typeof FoundationSlugRoute
   '/safaris/$country': typeof SafarisCountryRoute
@@ -177,8 +195,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/foundation'
     | '/gallery'
+    | '/privacy-policy'
     | '/reviews'
     | '/safaris'
+    | '/terms'
     | '/treks'
     | '/foundation/$slug'
     | '/safaris/$country'
@@ -195,7 +215,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/gallery'
+    | '/privacy-policy'
     | '/reviews'
+    | '/terms'
     | '/foundation/$slug'
     | '/safaris/$country'
     | '/treks/$mountain'
@@ -212,8 +234,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/foundation'
     | '/gallery'
+    | '/privacy-policy'
     | '/reviews'
     | '/safaris'
+    | '/terms'
     | '/treks'
     | '/foundation/$slug'
     | '/safaris/$country'
@@ -232,8 +256,10 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FoundationRoute: typeof FoundationRouteWithChildren
   GalleryRoute: typeof GalleryRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ReviewsRoute: typeof ReviewsRoute
   SafarisRoute: typeof SafarisRouteWithChildren
+  TermsRoute: typeof TermsRoute
   TreksRoute: typeof TreksRouteWithChildren
 }
 
@@ -281,6 +307,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reviews': {
       id: '/reviews'
       path: '/reviews'
@@ -293,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/safaris'
       fullPath: '/safaris'
       preLoaderRoute: typeof SafarisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/treks': {
@@ -411,8 +451,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FoundationRoute: FoundationRouteWithChildren,
   GalleryRoute: GalleryRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ReviewsRoute: ReviewsRoute,
   SafarisRoute: SafarisRouteWithChildren,
+  TermsRoute: TermsRoute,
   TreksRoute: TreksRouteWithChildren,
 }
 export const routeTree = rootRouteImport

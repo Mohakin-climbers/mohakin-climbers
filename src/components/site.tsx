@@ -320,7 +320,7 @@ function FacebookGlyph({ className }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 md:grid-cols-4">
         <div>
           <Link to="/" aria-label="Mohakin Climbers home">
             <img
@@ -379,6 +379,18 @@ export function Footer() {
             </Link>
           ))}
         </div>
+        <div className="flex flex-col gap-2 text-sm opacity-85">
+          <p className="eyebrow mb-1">Legal</p>
+          <Link to="/privacy-policy" className="hover:text-accent">
+            Privacy Policy
+          </Link>
+          <Link to="/terms" className="hover:text-accent">
+            Terms &amp; Conditions
+          </Link>
+        </div>
+      </div>
+      <div className="border-t border-primary-foreground/15 py-4 text-center text-xs opacity-75">
+        &copy; {new Date().getFullYear()} Mohakin Climbers. All rights reserved.
       </div>
     </footer>
   );
