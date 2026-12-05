@@ -22,35 +22,45 @@ function PrivacyPolicy() {
       />
       <article
         id="top"
-        className="mx-auto max-w-4xl space-y-10 overflow-x-hidden px-4 py-12 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere] sm:px-6 sm:py-20"
+        className="mx-auto max-w-4xl space-y-10 overflow-x-clip px-4 py-12 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere] sm:px-6 sm:py-20"
       >
         <nav
           aria-label="On-page navigation"
           className="sticky top-20 z-30 w-full max-w-full overflow-hidden rounded-md border border-border bg-card/95 p-3 backdrop-blur"
         >
-          <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
-            {[
-              { href: "#privacy-settings", label: "Privacy Settings" },
-              { href: "#responsible-party", label: "I. Responsible Party" },
-              { href: "#user-rights", label: "II. User Rights" },
-              { href: "#data-processing", label: "III. Data Processing" },
-              { href: "#server-info", label: "Server Info" },
-              { href: "#cookies", label: "Cookies" },
-              { href: "#contract-processing", label: "Contract Processing" },
-              { href: "#newsletter", label: "Newsletter" },
-              { href: "#contact-requests", label: "Contact Requests" },
-              { href: "#social-media", label: "Social Media" },
-              { href: "#google-services", label: "Google & Third-Party" },
-              { href: "#quality-guarantee", label: "Quality Guarantee" },
-            ].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="shrink-0 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
-              >
-                {item.label}
-              </a>
-            ))}
+          <div className="mb-1.5 flex items-center justify-between text-[11px] text-muted-foreground sm:hidden">
+            <span>Jump to section</span>
+            <span>Swipe &rarr;</span>
+          </div>
+          <div className="relative">
+            <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 pr-8">
+              {[
+                { href: "#privacy-settings", label: "Privacy Settings" },
+                { href: "#responsible-party", label: "I. Responsible Party" },
+                { href: "#user-rights", label: "II. User Rights" },
+                { href: "#data-processing", label: "III. Data Processing" },
+                { href: "#server-info", label: "Server Info" },
+                { href: "#cookies", label: "Cookies" },
+                { href: "#contract-processing", label: "Contract Processing" },
+                { href: "#newsletter", label: "Newsletter" },
+                { href: "#contact-requests", label: "Contact Requests" },
+                { href: "#social-media", label: "Social Media" },
+                { href: "#google-services", label: "Google & Third-Party" },
+                { href: "#quality-guarantee", label: "Quality Guarantee" },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="shrink-0 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-card to-transparent"
+            />
           </div>
         </nav>
 
