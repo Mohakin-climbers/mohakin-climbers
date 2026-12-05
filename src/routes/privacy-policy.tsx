@@ -79,7 +79,7 @@ function PrivacyPolicy() {
           </p>
         </section>
 
-        <section id="responsible-party" className="scroll-mt-24 space-y-3">
+        <section id="responsible-party" className="scroll-mt-40 space-y-3">
           <h2 className="font-display text-2xl text-foreground">
             I. Information about us as the responsible party
           </h2>
@@ -101,7 +101,7 @@ function PrivacyPolicy() {
           </p>
         </section>
 
-        <section id="user-rights" className="scroll-mt-24 space-y-3">
+        <section id="user-rights" className="scroll-mt-40 space-y-3">
           <h2 className="font-display text-2xl text-foreground">
             II. Rights of users and data subjects
           </h2>
@@ -147,7 +147,7 @@ function PrivacyPolicy() {
           </p>
         </section>
 
-        <section id="data-processing" className="scroll-mt-24 space-y-4">
+        <section id="data-processing" className="scroll-mt-40 space-y-4">
           <h2 className="font-display text-2xl text-foreground">
             III. Information on data processing
           </h2>
@@ -158,7 +158,7 @@ function PrivacyPolicy() {
             processing procedures is provided below.
           </p>
 
-          <h3 id="server-info" className="scroll-mt-24 text-lg font-semibold text-foreground">
+          <h3 id="server-info" className="scroll-mt-40 text-lg font-semibold text-foreground">
             Server information
           </h3>
           <p>
@@ -185,7 +185,7 @@ function PrivacyPolicy() {
             in part until final clarification of an incident.
           </p>
 
-          <h3 id="cookies" className="scroll-mt-24 text-lg font-semibold text-foreground">
+          <h3 id="cookies" className="scroll-mt-40 text-lg font-semibold text-foreground">
             Cookies
           </h3>
           <p className="font-semibold text-foreground">A) SESSION COOKIES/SESSION COOKIES</p>
@@ -242,7 +242,7 @@ function PrivacyPolicy() {
 
           <h3
             id="contract-processing"
-            className="scroll-mt-24 text-lg font-semibold text-foreground"
+            className="scroll-mt-40 text-lg font-semibold text-foreground"
           >
             Contract processing
           </h3>
@@ -263,7 +263,7 @@ function PrivacyPolicy() {
           </p>
           <p>The legal basis for the transfer of data is then Art. 6 para. 1 lit. b) DSGVO.</p>
 
-          <h3 id="newsletter" className="scroll-mt-24 text-lg font-semibold text-foreground">
+          <h3 id="newsletter" className="scroll-mt-40 text-lg font-semibold text-foreground">
             Newsletter
           </h3>
           <p>
@@ -291,7 +291,7 @@ function PrivacyPolicy() {
             . We will then immediately delete your data in connection with the newsletter dispatch.
           </p>
 
-          <h3 id="contact-requests" className="scroll-mt-24 text-lg font-semibold text-foreground">
+          <h3 id="contact-requests" className="scroll-mt-40 text-lg font-semibold text-foreground">
             Contact requests / contact possibility
           </h3>
           <p>
@@ -307,7 +307,7 @@ function PrivacyPolicy() {
             of any subsequent contract processing.
           </p>
 
-          <h3 id="social-media" className="scroll-mt-24 text-lg font-semibold text-foreground">
+          <h3 id="social-media" className="scroll-mt-40 text-lg font-semibold text-foreground">
             YouTube
           </h3>
           <p>
@@ -577,7 +577,7 @@ function PrivacyPolicy() {
             </a>
           </p>
 
-          <h3 id="google-services" className="scroll-mt-24 text-lg font-semibold text-foreground">
+          <h3 id="google-services" className="scroll-mt-40 text-lg font-semibold text-foreground">
             Google Analytics
           </h3>
           <p>
@@ -885,7 +885,7 @@ function PrivacyPolicy() {
           </p>
         </section>
 
-        <section id="quality-guarantee" className="scroll-mt-24 space-y-3">
+        <section id="quality-guarantee" className="scroll-mt-40 space-y-3">
           <h2 className="font-display text-2xl text-foreground">Quality Guarantee</h2>
           <p>Mohakine Travel clients can expect the following guarantees to ensure proper service:</p>
           <ul className="list-disc space-y-1.5 pl-6">
