@@ -26,7 +26,7 @@ function PrivacyPolicy() {
       >
         <nav
           aria-label="On-page navigation"
-          className="sticky top-18 z-30 w-full max-w-full overflow-hidden rounded-md border border-border bg-card/95 p-3 backdrop-blur lg:top-21"
+          className="sticky top-17 z-30 w-full max-w-full overflow-hidden rounded-md border border-border bg-card/95 p-3 backdrop-blur lg:top-21"
         >
           <div className="mb-1.5 flex items-center justify-between text-[11px] text-muted-foreground sm:hidden">
             <span>Jump to section</span>
