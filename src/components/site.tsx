@@ -384,6 +384,9 @@ export function Footer() {
           <Link to="/privacy-policy" className="hover:text-accent">
             Privacy Policy
           </Link>
+          <Link to="/quality-and-safety" className="hover:text-accent">
+            Quality &amp; Safety
+          </Link>
           <Link to="/terms" className="hover:text-accent">
             Terms &amp; Conditions
           </Link>

@@ -16,6 +16,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FoundationRouteImport } from './routes/foundation'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as QualityAndSafetyRouteImport } from './routes/quality-and-safety'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as SafarisRouteImport } from './routes/safaris'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -62,6 +63,11 @@ const GalleryRoute = GalleryRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityAndSafetyRoute = QualityAndSafetyRouteImport.update({
+  id: '/quality-and-safety',
+  path: '/quality-and-safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewsRoute = ReviewsRouteImport.update({
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/foundation': typeof FoundationRouteWithChildren
   '/gallery': typeof GalleryRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quality-and-safety': typeof QualityAndSafetyRoute
   '/reviews': typeof ReviewsRoute
   '/safaris': typeof SafarisRouteWithChildren
   '/terms': typeof TermsRoute
@@ -153,6 +160,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quality-and-safety': typeof QualityAndSafetyRoute
   '/reviews': typeof ReviewsRoute
   '/terms': typeof TermsRoute
   '/foundation/$slug': typeof FoundationSlugRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/foundation': typeof FoundationRouteWithChildren
   '/gallery': typeof GalleryRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/quality-and-safety': typeof QualityAndSafetyRoute
   '/reviews': typeof ReviewsRoute
   '/safaris': typeof SafarisRouteWithChildren
   '/terms': typeof TermsRoute
@@ -196,6 +205,7 @@ export interface FileRouteTypes {
     | '/foundation'
     | '/gallery'
     | '/privacy-policy'
+    | '/quality-and-safety'
     | '/reviews'
     | '/safaris'
     | '/terms'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/privacy-policy'
+    | '/quality-and-safety'
     | '/reviews'
     | '/terms'
     | '/foundation/$slug'
@@ -235,6 +246,7 @@ export interface FileRouteTypes {
     | '/foundation'
     | '/gallery'
     | '/privacy-policy'
+    | '/quality-and-safety'
     | '/reviews'
     | '/safaris'
     | '/terms'
@@ -257,6 +269,7 @@ export interface RootRouteChildren {
   FoundationRoute: typeof FoundationRouteWithChildren
   GalleryRoute: typeof GalleryRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  QualityAndSafetyRoute: typeof QualityAndSafetyRoute
   ReviewsRoute: typeof ReviewsRoute
   SafarisRoute: typeof SafarisRouteWithChildren
   TermsRoute: typeof TermsRoute
@@ -312,6 +325,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality-and-safety': {
+      id: '/quality-and-safety'
+      path: '/quality-and-safety'
+      fullPath: '/quality-and-safety'
+      preLoaderRoute: typeof QualityAndSafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reviews': {
@@ -452,6 +472,7 @@ const rootRouteChildren: RootRouteChildren = {
   FoundationRoute: FoundationRouteWithChildren,
   GalleryRoute: GalleryRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  QualityAndSafetyRoute: QualityAndSafetyRoute,
   ReviewsRoute: ReviewsRoute,
   SafarisRoute: SafarisRouteWithChildren,
   TermsRoute: TermsRoute,
