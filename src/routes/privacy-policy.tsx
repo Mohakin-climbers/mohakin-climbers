@@ -22,11 +22,11 @@ function PrivacyPolicy() {
       />
       <article
         id="top"
-        className="mx-auto max-w-4xl space-y-10 px-6 py-20 text-sm leading-relaxed text-muted-foreground"
+        className="mx-auto max-w-4xl space-y-10 overflow-x-hidden px-4 py-12 text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere] sm:px-6 sm:py-20"
       >
         <nav
           aria-label="On-page navigation"
-          className="sticky top-20 z-30 rounded-md border border-border bg-card/95 p-3 backdrop-blur"
+          className="sticky top-20 z-30 w-full max-w-full overflow-hidden rounded-md border border-border bg-card/95 p-3 backdrop-blur"
         >
           <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
             {[
